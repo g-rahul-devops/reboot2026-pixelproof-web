@@ -1,12 +1,12 @@
-import Navbar from "../components/Navbar";
+import { Typography } from "@mui/material";
 
 export default function Upload() {
   return (
-    <>
-      <Navbar />
-      <h1 style={{ padding: 40 }}>
-        Upload Page
-      </h1>
-    </>
+    <Typography
+      variant="h3"
+      sx={{ p: 5 }}
+    >
+      Upload Page
+    </Typography>
   );
 }

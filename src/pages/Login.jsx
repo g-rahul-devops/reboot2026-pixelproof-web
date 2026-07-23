@@ -1,17 +1,16 @@
 import {
-  Container,
+  Box,
+  Button,
   Card,
   CardContent,
-  Typography,
+  Container,
   TextField,
-  Button,
+  Typography,
 } from "@mui/material";
-
 import { ShieldCheck } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-
   const navigate = useNavigate();
 
   return (
@@ -28,52 +27,62 @@ export default function Login() {
           width: "100%",
           p: 4,
           borderRadius: 4,
+          boxShadow: 5,
         }}
       >
         <CardContent>
 
-          <ShieldCheck
-            size={60}
-            color="#16a34a"
-          />
-
-          <Typography
-            variant="h4"
-            fontWeight="bold"
-            mt={2}
+          <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
           >
-            PixelProof
-          </Typography>
+            <ShieldCheck
+              size={60}
+              color="#0F9D58"
+            />
 
-          <Typography color="gray" mb={4}>
-            AI Document Verification Platform
-          </Typography>
+            <Typography
+              variant="h4"
+              fontWeight="bold"
+              mt={2}
+            >
+              PixelProof
+            </Typography>
+
+            <Typography
+              color="gray"
+              mb={4}
+            >
+              AI Document Verification Platform
+            </Typography>
+          </Box>
 
           <TextField
-            label="Email"
             fullWidth
+            label="Email"
             margin="normal"
           />
 
           <TextField
-            label="Password"
-            type="password"
             fullWidth
+            type="password"
+            label="Password"
             margin="normal"
           />
 
           <Button
-            variant="contained"
             fullWidth
+            variant="contained"
             sx={{
               mt: 3,
-              bgcolor: "#16a34a",
+              background: "#0F9D58",
+              py: 1.5,
             }}
             onClick={() => navigate("/dashboard")}
           >
             Login
           </Button>
-
         </CardContent>
       </Card>
     </Container>

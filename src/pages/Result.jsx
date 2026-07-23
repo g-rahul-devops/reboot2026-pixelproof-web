@@ -1,12 +1,12 @@
-import Navbar from "../components/Navbar";
+import { Typography } from "@mui/material";
 
 export default function Result() {
   return (
-    <>
-      <Navbar />
-      <h1 style={{ padding: 40 }}>
-        Verification Result
-      </h1>
-    </>
+    <Typography
+      variant="h3"
+      sx={{ p: 5 }}
+    >
+      Verification Result
+    </Typography>
   );
 }
