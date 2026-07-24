@@ -1,81 +1,199 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
-  Container,
+  Box,
+  Button,
   Card,
   CardContent,
-  Typography,
+  Container,
+  MenuItem,
   TextField,
-  Button,
+  Typography,
 } from "@mui/material";
 
 import { ShieldCheck } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 export default function Login() {
-
   const navigate = useNavigate();
 
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("Viewer");
+
+  const users = [
+    {
+      username: "admin",
+      password: "admin123",
+      role: "Admin",
+    },
+    {
+      username: "hr",
+      password: "hr123",
+      role: "HR",
+    },
+    {
+      username: "viewer",
+      password: "viewer123",
+      role: "Viewer",
+    },
+  ];
+
+  const handleLogin = () => {
+    const user = users.find(
+      (u) =>
+        u.username === username &&
+        u.password === password &&
+        u.role === role
+    );
+
+    if (!user) {
+      alert("Invalid Username, Password or Role");
+      return;
+    }
+
+    localStorage.setItem("username", user.username);
+    localStorage.setItem("role", user.role);
+
+    navigate("/dashboard");
+  };
+
   return (
-    <Container
-      maxWidth="sm"
+    <Box
       sx={{
-        height: "100vh",
+        minHeight: "100vh",
+        background:
+          "linear-gradient(135deg,#0f172a,#1e293b,#2563eb)",
         display: "flex",
         alignItems: "center",
       }}
     >
-      <Card
-        sx={{
-          width: "100%",
-          p: 4,
-          borderRadius: 4,
-        }}
-      >
-        <CardContent>
+      <Container maxWidth="sm">
+        <Card
+          sx={{
+            borderRadius: 5,
+            p: 2,
+            boxShadow: 10,
+          }}
+        >
+          <CardContent>
 
-          <ShieldCheck
-            size={60}
-            color="#16a34a"
-          />
+            <Box
+              display="flex"
+              justifyContent="center"
+              mb={3}
+            >
+              <ShieldCheck
+                size={70}
+                color="#2563eb"
+              />
+            </Box>
 
-          <Typography
-            variant="h4"
-            fontWeight="bold"
-            mt={2}
-          >
-            PixelProof
-          </Typography>
+            <Typography
+              variant="h4"
+              textAlign="center"
+              fontWeight="bold"
+            >
+              PixelProof
+            </Typography>
 
-          <Typography color="gray" mb={4}>
-            AI Document Verification Platform
-          </Typography>
+            <Typography
+              textAlign="center"
+              color="text.secondary"
+              mb={4}
+            >
+              AI Powered Digital Document Verification
+            </Typography>
 
-          <TextField
-            label="Email"
-            fullWidth
-            margin="normal"
-          />
+            <TextField
+              fullWidth
+              label="Username"
+              margin="normal"
+              value={username}
+              onChange={(e) =>
+                setUsername(e.target.value)
+              }
+            />
 
-          <TextField
-            label="Password"
-            type="password"
-            fullWidth
-            margin="normal"
-          />
+            <TextField
+              fullWidth
+              label="Password"
+              type="password"
+              margin="normal"
+              value={password}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
+            />
 
-          <Button
-            variant="contained"
-            fullWidth
-            sx={{
-              mt: 3,
-              bgcolor: "#16a34a",
-            }}
-            onClick={() => navigate("/dashboard")}
-          >
-            Login
-          </Button>
+            <TextField
+              select
+              fullWidth
+              label="Role"
+              margin="normal"
+              value={role}
+              onChange={(e) =>
+                setRole(e.target.value)
+              }
+            >
+              <MenuItem value="Admin">
+                Admin
+              </MenuItem>
 
-        </CardContent>
-      </Card>
-    </Container>
+              <MenuItem value="HR">
+                HR
+              </MenuItem>
+
+              <MenuItem value="Viewer">
+                Viewer
+              </MenuItem>
+            </TextField>
+
+            <Button
+              fullWidth
+              variant="contained"
+              sx={{
+                mt: 4,
+                height: 50,
+                borderRadius: 3,
+              }}
+              onClick={handleLogin}
+            >
+              Login
+            </Button>
+
+            <Typography
+              mt={4}
+              textAlign="center"
+              color="text.secondary"
+            >
+              Demo Credentials
+            </Typography>
+
+            <Typography
+              textAlign="center"
+              fontSize={14}
+            >
+              Admin → admin / admin123
+            </Typography>
+
+            <Typography
+              textAlign="center"
+              fontSize={14}
+            >
+              HR → hr / hr123
+            </Typography>
+
+            <Typography
+              textAlign="center"
+              fontSize={14}
+            >
+              Viewer → viewer / viewer123
+            </Typography>
+
+          </CardContent>
+        </Card>
+      </Container>
+    </Box>
   );
 }

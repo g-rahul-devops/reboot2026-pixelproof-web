@@ -1,0 +1,211 @@
+import { useEffect, useState } from "react";
+import { useNavigate, useLocation  } from "react-router-dom";
+
+import {
+  Box,
+  Card,
+  CardContent,
+  CircularProgress,
+  Container,
+  LinearProgress,
+  Typography,
+} from "@mui/material";
+
+import {
+  Upload,
+  ScanText,
+  Database,
+  ShieldAlert,
+  BrainCircuit,
+  Blocks,
+  CheckCircle2,
+} from "lucide-react";
+
+const steps = [
+  {
+    icon: <Upload color="#2563eb" />,
+    title: "Uploading Document",
+  },
+  {
+    icon: <ScanText color="#16a34a" />,
+    title: "Running OCR Extraction",
+  },
+  {
+    icon: <Database color="#2563eb" />,
+    title: "Verifying Metadata",
+  },
+  {
+    icon: <ShieldAlert color="#f59e0b" />,
+    title: "Detecting Tampering",
+  },
+  {
+    icon: <BrainCircuit color="#7c3aed" />,
+    title: "Generating AI Decision",
+  },
+  {
+    icon: <Blocks color="#dc2626" />,
+    title: "Saving Blockchain Hash",
+  },
+  {
+    icon: <CheckCircle2 color="#16a34a" />,
+    title: "Verification Completed",
+  },
+];
+
+export default function Processing() {
+
+  const navigate = useNavigate();
+
+  const location = useLocation();
+
+  const fileName = location.state?.fileName;
+  const fileUrl = location.state?.fileUrl;
+
+  const [step, setStep] = useState(0);
+
+  useEffect(() => {
+
+    if (step === steps.length) {
+
+      setTimeout(() => {
+        navigate("/result", {
+          state: {
+            fileName,
+            fileUrl,
+          },
+        });
+      }, 1200);
+
+      return;
+    }
+
+    const timer = setTimeout(() => {
+      setStep((prev) => prev + 1);
+    }, 1200);
+
+    return () => clearTimeout(timer);
+
+  }, [step]);
+
+  return (
+
+    <Container
+      maxWidth="sm"
+      sx={{
+        mt: 10,
+      }}
+    >
+
+      <Card
+        sx={{
+          borderRadius: 5,
+          p: 3,
+        }}
+      >
+
+        <CardContent>
+
+          <Typography
+            variant="h4"
+            fontWeight="bold"
+            align="center"
+          >
+            AI Verification Engine
+          </Typography>
+
+          <Typography
+            align="center"
+            color="gray"
+            mb={4}
+          >
+            PixelProof Processing Pipeline
+          </Typography>
+
+          {steps.map((item, index) => (
+
+            <Box
+              key={index}
+              sx={{
+                display: "flex",
+                alignItems: "center",
+                mb: 3,
+              }}
+            >
+
+              {item.icon}
+
+              <Box
+                sx={{
+                  ml: 2,
+                  flex: 1,
+                }}
+              >
+
+                <Typography>
+
+                  {item.title}
+
+                </Typography>
+
+                {step > index ? (
+
+                  <LinearProgress
+                    variant="determinate"
+                    value={100}
+                    color="success"
+                  />
+
+                ) : step === index ? (
+
+                  <>
+                    <CircularProgress
+                      size={20}
+                      sx={{
+                        mt: 1,
+                      }}
+                    />
+
+                    <LinearProgress
+                      sx={{
+                        mt: 1,
+                      }}
+                    />
+                  </>
+
+                ) : (
+
+                  <LinearProgress
+                    variant="determinate"
+                    value={0}
+                  />
+
+                )}
+
+              </Box>
+
+            </Box>
+
+          ))}
+
+          {step === steps.length && (
+
+            <Typography
+              align="center"
+              mt={4}
+              color="green"
+              fontWeight="bold"
+            >
+              Redirecting to Verification Report...
+            </Typography>
+
+          )}
+
+        </CardContent>
+
+      </Card>
+
+    </Container>
+
+  );
+
+}
