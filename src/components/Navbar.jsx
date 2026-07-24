@@ -19,7 +19,7 @@ export default function Navbar() {
           PixelProof
         </Typography>
 
-        <Box sx={{ flexGrow: 1 }} />
+        {menuButton("Dashboard", "/dashboard")}
 
         <Button>Dashboard</Button>
         <Button>Upload</Button>

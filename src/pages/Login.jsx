@@ -1,3 +1,6 @@
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+
 import {
   Box,
   Button,
@@ -8,16 +11,57 @@ import {
   Typography,
 } from "@mui/material";
 import { ShieldCheck } from "lucide-react";
-import { useNavigate } from "react-router-dom";
 
 export default function Login() {
   const navigate = useNavigate();
 
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
+  const [role, setRole] = useState("Viewer");
+
+  const users = [
+    {
+      username: "admin",
+      password: "admin123",
+      role: "Admin",
+    },
+    {
+      username: "hr",
+      password: "hr123",
+      role: "HR",
+    },
+    {
+      username: "viewer",
+      password: "viewer123",
+      role: "Viewer",
+    },
+  ];
+
+  const handleLogin = () => {
+    const user = users.find(
+      (u) =>
+        u.username === username &&
+        u.password === password &&
+        u.role === role
+    );
+
+    if (!user) {
+      alert("Invalid Username, Password or Role");
+      return;
+    }
+
+    localStorage.setItem("username", user.username);
+    localStorage.setItem("role", user.role);
+
+    navigate("/dashboard");
+  };
+
   return (
-    <Container
-      maxWidth="sm"
+    <Box
       sx={{
-        height: "100vh",
+        minHeight: "100vh",
+        background:
+          "linear-gradient(135deg,#0f172a,#1e293b,#2563eb)",
         display: "flex",
         alignItems: "center",
       }}
