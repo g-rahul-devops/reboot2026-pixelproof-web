@@ -7,11 +7,9 @@ import {
   Card,
   CardContent,
   Container,
-  MenuItem,
   TextField,
   Typography,
 } from "@mui/material";
-
 import { ShieldCheck } from "lucide-react";
 
 export default function Login() {
@@ -68,132 +66,69 @@ export default function Login() {
         alignItems: "center",
       }}
     >
-      <Container maxWidth="sm">
-        <Card
-          sx={{
-            borderRadius: 5,
-            p: 2,
-            boxShadow: 10,
-          }}
-        >
-          <CardContent>
+      <Card
+        sx={{
+          width: "100%",
+          p: 4,
+          borderRadius: 4,
+          boxShadow: 5,
+        }}
+      >
+        <CardContent>
 
-            <Box
-              display="flex"
-              justifyContent="center"
-              mb={3}
-            >
-              <ShieldCheck
-                size={70}
-                color="#2563eb"
-              />
-            </Box>
+          <Box
+            display="flex"
+            flexDirection="column"
+            alignItems="center"
+          >
+            <ShieldCheck
+              size={60}
+              color="#0F9D58"
+            />
 
             <Typography
               variant="h4"
-              textAlign="center"
               fontWeight="bold"
+              mt={2}
             >
               PixelProof
             </Typography>
 
             <Typography
-              textAlign="center"
-              color="text.secondary"
+              color="gray"
               mb={4}
             >
-              AI Powered Digital Document Verification
+              AI Document Verification Platform
             </Typography>
+          </Box>
 
-            <TextField
-              fullWidth
-              label="Username"
-              margin="normal"
-              value={username}
-              onChange={(e) =>
-                setUsername(e.target.value)
-              }
-            />
+          <TextField
+            fullWidth
+            label="Email"
+            margin="normal"
+          />
 
-            <TextField
-              fullWidth
-              label="Password"
-              type="password"
-              margin="normal"
-              value={password}
-              onChange={(e) =>
-                setPassword(e.target.value)
-              }
-            />
+          <TextField
+            fullWidth
+            type="password"
+            label="Password"
+            margin="normal"
+          />
 
-            <TextField
-              select
-              fullWidth
-              label="Role"
-              margin="normal"
-              value={role}
-              onChange={(e) =>
-                setRole(e.target.value)
-              }
-            >
-              <MenuItem value="Admin">
-                Admin
-              </MenuItem>
-
-              <MenuItem value="HR">
-                HR
-              </MenuItem>
-
-              <MenuItem value="Viewer">
-                Viewer
-              </MenuItem>
-            </TextField>
-
-            <Button
-              fullWidth
-              variant="contained"
-              sx={{
-                mt: 4,
-                height: 50,
-                borderRadius: 3,
-              }}
-              onClick={handleLogin}
-            >
-              Login
-            </Button>
-
-            <Typography
-              mt={4}
-              textAlign="center"
-              color="text.secondary"
-            >
-              Demo Credentials
-            </Typography>
-
-            <Typography
-              textAlign="center"
-              fontSize={14}
-            >
-              Admin → admin / admin123
-            </Typography>
-
-            <Typography
-              textAlign="center"
-              fontSize={14}
-            >
-              HR → hr / hr123
-            </Typography>
-
-            <Typography
-              textAlign="center"
-              fontSize={14}
-            >
-              Viewer → viewer / viewer123
-            </Typography>
-
-          </CardContent>
-        </Card>
-      </Container>
-    </Box>
+          <Button
+            fullWidth
+            variant="contained"
+            sx={{
+              mt: 3,
+              background: "#0F9D58",
+              py: 1.5,
+            }}
+            onClick={() => navigate("/dashboard")}
+          >
+            Login
+          </Button>
+        </CardContent>
+      </Card>
+    </Container>
   );
 }

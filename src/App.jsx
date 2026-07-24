@@ -1,9 +1,4 @@
-import { Routes, Route } from "react-router-dom";
-import History from "./pages/History";
-import Reports from "./pages/Reports";
-import Analytics from "./pages/Analytics";
-
-import Login from "./pages/Login";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Dashboard from "./pages/Dashboard";
 import Upload from "./pages/Upload";
 import Result from "./pages/Result";
@@ -12,18 +7,13 @@ import Processing from "./pages/Processing";
 
 function App() {
   return (
-    <Routes>
-      <Route path="/" element={<Login />} />
-      <Route path="/dashboard" element={<Dashboard />} />
-      <Route path="/upload" element={<Upload />} />
-      <Route path="/result" element={<Result />} />
-      <Route path="/history" element={<History />} />
-      <Route path="/reports" element={<Reports/>}/>
-      <Route path="/analytics" element={<Analytics />} />
-      <Route path="/audit" element={<AuditTrail />} />
-      <Route path="/audittrail" element={<AuditTrail />} />
-      <Route path="/processing" element={<Processing />} />
-    </Routes>
+      // <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Dashboard />} />
+        <Route path="/upload" element={<Upload />} />
+        <Route path="/result" element={<Result />} />
+      </Routes>
+      // </BrowserRouter>
   );
 }
 
