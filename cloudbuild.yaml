@@ -1,0 +1,11 @@
+steps:
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['build', '-t', 'gcr.io/$PROJECT_ID/pixelproof-web', '.']
+  - name: 'gcr.io/cloud-builders/docker'
+    args: ['push', 'gcr.io/$PROJECT_ID/pixelproof-web']
+images:
+  - 'gcr.io/$PROJECT_ID/pixelproof-web'
+substitutions:
+  _REGION: 'us-central1'
+options:
+  machineType: 'E2_HIGHCPU_8'
