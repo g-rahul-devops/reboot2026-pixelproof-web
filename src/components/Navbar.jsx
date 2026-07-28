@@ -1,4 +1,5 @@
-import { AppBar, Toolbar, Typography, Box, Button } from "@mui/material";
+import { Link as RouterLink } from "react-router-dom";
+import { AppBar, Toolbar, Typography, Button } from "@mui/material";
 import { ShieldCheck } from "lucide-react";
 
 export default function Navbar() {
@@ -19,11 +20,15 @@ export default function Navbar() {
           PixelProof
         </Typography>
 
-        {menuButton("Dashboard", "/dashboard")}
-
-        <Button>Dashboard</Button>
-        <Button>Upload</Button>
-        <Button>Results</Button>
+        <Button component={RouterLink} to="/" color="inherit">
+          Dashboard
+        </Button>
+        <Button component={RouterLink} to="/upload" color="inherit">
+          Upload
+        </Button>
+        <Button component={RouterLink} to="/result" color="inherit">
+          Results
+        </Button>
 
       </Toolbar>
     </AppBar>
