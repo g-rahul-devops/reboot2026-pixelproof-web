@@ -1,224 +1,273 @@
 import Navbar from "../components/Navbar";
+import { getLatestVerification } from "../data/verificationStore";
+import jsPDF from "jspdf";
 
 import {
-  Box,
-  Button,
-  Card,
-  CardContent,
-  Chip,
-  Container,
-  Divider,
-  Grid,
-  Paper,
-  Typography,
+    Box,
+    Button,
+    Card,
+    CardContent,
+    Chip,
+    Container,
+    Divider,
+    Grid,
+    Paper,
+    Typography,
 } from "@mui/material";
 
 import {
-  Download,
-  Printer,
-  Share2,
-  FileCheck,
+    Download,
+    Printer,
+    Share2,
+    FileCheck,
 } from "lucide-react";
 
 export default function Reports() {
-  return (
-    <>
-      <Navbar />
+    const data = getLatestVerification();
 
-      <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
+    const downloadPDF = () => {
+        const doc = new jsPDF();
 
-        <Typography
-          variant="h4"
-          fontWeight="bold"
-        >
-          Verification Report
-        </Typography>
+        doc.setFontSize(22);
+        doc.text("PixelProof Verification Report", 20, 20);
 
-        <Typography
-          color="gray"
-          mb={4}
-        >
-          AI Powered Document Verification Summary
-        </Typography>
+        doc.setFontSize(14);
 
-        <Paper
-          sx={{
-            p: 4,
-            borderRadius: 4,
-          }}
-        >
-          <Grid container spacing={4}>
+        doc.text(`Candidate : ${data?.candidate || "-"}`, 20, 40);
+        doc.text(`Document : ${data?.document || "-"}`, 20, 50);
+        doc.text(`Status : ${data?.status || "-"}`, 20, 60);
+        doc.text(`Risk : ${data?.risk || "-"}`, 20, 70);
+        doc.text(`AI Confidence : ${data?.confidence || "-"}`, 20, 80);
+        doc.text(`Risk Score : ${data?.score || "-"}`, 20, 90);
 
-            {/* Left Side */}
+        doc.line(20, 100, 190, 100);
 
-            <Grid size={{ xs: 12, md: 6 }}>
+        doc.setFontSize(16);
+        doc.text("Verification Summary", 20, 115);
 
-              <Card sx={{ borderRadius: 4 }}>
-                <CardContent>
+        doc.setFontSize(12);
 
-                  <Typography variant="h6">
-                    Candidate Details
-                  </Typography>
+        doc.text("✓ OCR Extraction Successful", 25, 130);
+        doc.text("✓ Metadata Verified", 25, 140);
+        doc.text("✓ No Forgery Detected", 25, 150);
+        doc.text("✓ Blockchain Hash Stored", 25, 160);
+        doc.text("✓ AI Classified as Genuine", 25, 170);
 
-                  <Divider sx={{ my: 2 }} />
+        doc.save("VerificationReport.pdf");
+    };
 
-                  <Typography>
-                    <b>Name :</b> Rahul Gujarathi
-                  </Typography>
+    return (
+        <>
+            <Navbar />
 
-                  <Typography>
-                    <b>Document :</b> Aadhaar Card
-                  </Typography>
+            <Container maxWidth="lg" sx={{ mt: 5, mb: 5 }}>
 
-                  <Typography>
-                    <b>Verification ID :</b> PP-240726-001
-                  </Typography>
+                <Typography
+                    variant="h4"
+                    fontWeight="bold"
+                >
+                    Verification Report
+                </Typography>
 
-                  <Typography>
-                    <b>Date :</b> 24 Jul 2026
-                  </Typography>
+                <Typography
+                    color="gray"
+                    mb={4}
+                >
+                    AI Powered Document Verification Summary
+                </Typography>
 
-                  <Typography>
-                    <b>Verification Time :</b> 12 Seconds
-                  </Typography>
+                <Paper
+                    sx={{
+                        p: 4,
+                        borderRadius: 4,
+                    }}
+                >
+                    <Grid container spacing={4}>
 
-                </CardContent>
-              </Card>
+                        {/* Left Side */}
 
-            </Grid>
+                        <Grid item xs={12} md={6}>
 
-            {/* Right Side */}
+                            <Card sx={{ borderRadius: 4 }}>
+                                <CardContent>
 
-            <Grid size={{ xs: 12, md: 6 }}>
+                                    <Typography variant="h6">
+                                        Candidate Details
+                                    </Typography>
 
-              <Card sx={{ borderRadius: 4 }}>
-                <CardContent>
+                                    <Divider sx={{ my: 2 }} />
 
-                  <Typography variant="h6">
-                    AI Decision
-                  </Typography>
+                                    <Typography>
+                                        <b>Name :</b> {data?.candidate}
+                                    </Typography>
 
-                  <Divider sx={{ my: 2 }} />
+                                    <Typography>
+                                        <b>Document :</b> {data?.document}
+                                    </Typography>
 
-                  <Typography>
-                    AI Confidence
-                  </Typography>
+                                    <Typography>
+                                        <b>Verification ID :</b> {data?.id}
+                                    </Typography>
 
-                  <Chip
-                    label="98.4%"
-                    color="success"
-                    sx={{ mt: 1 }}
-                  />
+                                    <Typography>
+                                        <b>Date :</b> {data?.date}
+                                    </Typography>
 
-                  <Box mt={3}>
+                                    <Typography>
+                                        <b>Verification Time :</b> 12 Seconds
+                                    </Typography>
 
-                    <Typography>
-                      Risk Score
-                    </Typography>
+                                </CardContent>
+                            </Card>
 
-                    <Chip
-                      label="12%"
-                      color="success"
-                    />
+                        </Grid>
 
-                  </Box>
+                        {/* Right Side */}
 
-                  <Box mt={3}>
+                        <Grid item xs={12} md={6}>
 
-                    <Typography>
-                      Final Status
-                    </Typography>
+                            <Card sx={{ borderRadius: 4 }}>
+                                <CardContent>
 
-                    <Chip
-                      label="VERIFIED"
-                      color="success"
-                    />
+                                    <Typography variant="h6">
+                                        AI Decision
+                                    </Typography>
 
-                  </Box>
+                                    <Divider sx={{ my: 2 }} />
 
-                </CardContent>
-              </Card>
+                                    <Typography>
+                                        AI Confidence
+                                    </Typography>
 
-            </Grid>
+                                    <Chip
+                                        label="98.4%"
+                                        color="success"
+                                        sx={{ mt: 1 }}
+                                    />
 
-          </Grid>
+                                    <Box mt={3}>
 
-          <Paper
-            sx={{
-              mt: 4,
-              p: 3,
-              borderRadius: 3,
-              bgcolor: "#f8fafc",
-            }}
-          >
+                                        <Typography>
+                                            Risk Score
+                                        </Typography>
 
-            <Typography
-              variant="h6"
-              gutterBottom
-            >
-              Verification Summary
-            </Typography>
+                                        <Chip
+                                            label="12%"
+                                            color="success"
+                                        />
 
-            <Typography>
-              ✔ OCR Extraction Successful
-            </Typography>
+                                    </Box>
 
-            <Typography>
-              ✔ Metadata Verified
-            </Typography>
+                                    <Box mt={3}>
 
-            <Typography>
-              ✔ QR Code Validated
-            </Typography>
+                                        <Typography>
+                                            Final Status
+                                        </Typography>
 
-            <Typography>
-              ✔ No Forgery Detected
-            </Typography>
+                                        <Chip
+                                            label="VERIFIED"
+                                            color="success"
+                                        />
 
-            <Typography>
-              ✔ Blockchain Hash Stored
-            </Typography>
+                                    </Box>
 
-            <Typography>
-              ✔ AI Classified as Genuine
-            </Typography>
+                                </CardContent>
+                            </Card>
 
-          </Paper>
+                        </Grid>
 
-          <Box
-            sx={{
-              mt: 4,
-              display: "flex",
-              gap: 2,
-            }}
-          >
+                    </Grid>
 
-            <Button
-              variant="contained"
-              startIcon={<Download size={18} />}
-            >
-              Download PDF
-            </Button>
+                    <Paper
+                        sx={{
+                            mt: 4,
+                            p: 3,
+                            borderRadius: 3,
+                            bgcolor: "#f8fafc",
+                        }}
+                    >
 
-            <Button
-              variant="outlined"
-              startIcon={<Printer size={18} />}
-            >
-              Print
-            </Button>
+                        <Typography
+                            variant="h6"
+                            gutterBottom
+                        >
+                            Verification Summary
+                        </Typography>
 
-            <Button
-              variant="outlined"
-              startIcon={<Share2 size={18} />}
-            >
-              Share
-            </Button>
+                        <Typography>
+                            ✔ OCR Extraction Successful
+                        </Typography>
 
-          </Box>
+                        <Typography>
+                            ✔ Metadata Verified
+                        </Typography>
 
-        </Paper>
+                        <Typography>
+                            ✔ QR Code Validated
+                        </Typography>
 
-      </Container>
-    </>
-  );
+                        <Typography>
+                            ✔ No Forgery Detected
+                        </Typography>
+
+                        <Typography>
+                            ✔ Blockchain Hash Stored
+                        </Typography>
+
+                        <Typography>
+                            ✔ AI Classified as Genuine
+                        </Typography>
+
+                    </Paper>
+
+                    <Box
+                        sx={{
+                            mt: 4,
+                            display: "flex",
+                            gap: 2,
+                        }}
+                    >
+
+                        <Button
+                            variant="contained"
+                            startIcon={<Download size={18} />}
+                            onClick={downloadPDF}
+                        >
+                            Download PDF
+                        </Button>
+
+                        <Button
+                            variant="outlined"
+                            startIcon={<Printer size={18} />}
+                            onClick={() => window.print()}
+                        >
+                            Print
+                        </Button>
+
+                        <Button
+                            variant="outlined"
+                            startIcon={<Share2 size={18} />}
+                            onClick={() => {
+                                if (navigator.share) {
+                                    navigator.share({
+                                        title: "AI Verification Report",
+                                        text: "Document Verification Report",
+                                        url: window.location.href,
+                                    });
+                                } else {
+                                    navigator.clipboard.writeText(window.location.href);
+                                    alert("Report link copied to clipboard!");
+                                }
+                            }}
+                        >
+                            Share
+                        </Button>
+
+                    </Box>
+
+                </Paper>
+
+            </Container>
+        </>
+    );
 }

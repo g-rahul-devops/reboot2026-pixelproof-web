@@ -7,9 +7,11 @@ import {
   Card,
   CardContent,
   Container,
+  MenuItem,
   TextField,
   Typography,
 } from "@mui/material";
+
 import { ShieldCheck } from "lucide-react";
 
 export default function Login() {
@@ -17,7 +19,7 @@ export default function Login() {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-  const [role, setRole] = useState("Viewer");
+  const [role, setRole] = useState("User");
 
   const users = [
     {
@@ -26,14 +28,9 @@ export default function Login() {
       role: "Admin",
     },
     {
-      username: "hr",
-      password: "hr123",
-      role: "HR",
-    },
-    {
-      username: "viewer",
-      password: "viewer123",
-      role: "Viewer",
+      username: "user",
+      password: "user123",
+      role: "User",
     },
   ];
 
@@ -66,69 +63,99 @@ export default function Login() {
         alignItems: "center",
       }}
     >
-      <Card
-        sx={{
-          width: "100%",
-          p: 4,
-          borderRadius: 4,
-          boxShadow: 5,
-        }}
-      >
-        <CardContent>
+      <Container maxWidth="sm">
+        <Card
+          sx={{
+            borderRadius: 5,
+            p: 2,
+            boxShadow: 10,
+          }}
+        >
+          <CardContent>
 
-          <Box
-            display="flex"
-            flexDirection="column"
-            alignItems="center"
-          >
-            <ShieldCheck
-              size={60}
-              color="#0F9D58"
-            />
+            <Box
+              display="flex"
+              justifyContent="center"
+              mb={3}
+            >
+              <ShieldCheck
+                size={70}
+                color="#2563eb"
+              />
+            </Box>
 
             <Typography
               variant="h4"
+              textAlign="center"
               fontWeight="bold"
-              mt={2}
             >
               PixelProof
             </Typography>
 
             <Typography
-              color="gray"
+              textAlign="center"
+              color="text.secondary"
               mb={4}
             >
-              AI Document Verification Platform
+              AI Powered Digital Document Verification
             </Typography>
-          </Box>
 
-          <TextField
-            fullWidth
-            label="Email"
-            margin="normal"
-          />
+            <TextField
+              fullWidth
+              label="Username"
+              margin="normal"
+              value={username}
+              onChange={(e) =>
+                setUsername(e.target.value)
+              }
+            />
 
-          <TextField
-            fullWidth
-            type="password"
-            label="Password"
-            margin="normal"
-          />
+            <TextField
+              fullWidth
+              label="Password"
+              type="password"
+              margin="normal"
+              value={password}
+              onChange={(e) =>
+                setPassword(e.target.value)
+              }
+            />
 
-          <Button
-            fullWidth
-            variant="contained"
-            sx={{
-              mt: 3,
-              background: "#0F9D58",
-              py: 1.5,
-            }}
-            onClick={() => navigate("/dashboard")}
-          >
-            Login
-          </Button>
-        </CardContent>
-      </Card>
-    </Container>
+            <TextField
+              select
+              fullWidth
+              label="Role"
+              margin="normal"
+              value={role}
+              onChange={(e) =>
+                setRole(e.target.value)
+              }
+            >
+              <MenuItem value="Admin">
+                Admin
+              </MenuItem>
+
+              <MenuItem value="User">
+                User
+              </MenuItem>
+            </TextField>
+
+            <Button
+              fullWidth
+              variant="contained"
+              sx={{
+                mt: 4,
+                height: 50,
+                borderRadius: 3,
+              }}
+              onClick={handleLogin}
+            >
+              Login
+            </Button>
+
+          </CardContent>
+        </Card>
+      </Container>
+    </Box>
   );
 }

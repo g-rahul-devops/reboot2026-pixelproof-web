@@ -1,4 +1,5 @@
 import Navbar from "../components/Navbar";
+import { getVerifications } from "../data/verificationStore";
 
 import {
   Container,
@@ -23,12 +24,6 @@ import {
   Line,
 } from "recharts";
 
-const pieData = [
-  { name: "Verified", value: 82 },
-  { name: "Review", value: 10 },
-  { name: "Tampered", value: 8 },
-];
-
 const COLORS = ["#16a34a", "#f59e0b", "#ef4444"];
 
 const barData = [
@@ -45,6 +40,26 @@ const lineData = [
   { month: "Mar", accuracy: 96 },
   { month: "Apr", accuracy: 97 },
   { month: "May", accuracy: 98 },
+];
+
+const records = getVerifications();
+
+const verified = records.filter(
+  (r) => r.status === "Verified"
+).length;
+
+const review = records.filter(
+  (r) => r.status === "Review"
+).length;
+
+const tampered = records.filter(
+  (r) => r.status === "Rejected"
+).length;
+
+const pieData = [
+  { name: "Verified", value: verified },
+  { name: "Review", value: review },
+  { name: "Tampered", value: tampered },
 ];
 
 export default function Analytics() {
@@ -64,7 +79,7 @@ export default function Analytics() {
 
         <Grid container spacing={3}>
 
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid item xs={12} md={4}>
             <Card sx={{ borderRadius: 4 }}>
               <CardContent>
 
@@ -104,7 +119,7 @@ export default function Analytics() {
             </Card>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid item xs={12} md={4}>
             <Card sx={{ borderRadius: 4 }}>
               <CardContent>
 
@@ -133,7 +148,7 @@ export default function Analytics() {
             </Card>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid item xs={12} md={4}>
             <Card sx={{ borderRadius: 4 }}>
               <CardContent>
 

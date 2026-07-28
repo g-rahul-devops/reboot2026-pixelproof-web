@@ -41,7 +41,10 @@ export default function DashboardCard({
 
         <Box
           display="flex"
-          justifyContent="space-between"
+          sx={{
+            display: "flex",
+            justifyContent: "space-between",
+          }}
           alignItems="center"
         >
 
