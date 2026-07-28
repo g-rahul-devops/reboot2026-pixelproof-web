@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { useNavigate, useLocation  } from "react-router-dom";
-
+import { useNavigate, useLocation } from "react-router-dom";
+import { addVerification } from "../data/verificationStore";
 import {
   Box,
   Card,
@@ -53,58 +53,61 @@ const steps = [
 ];
 
 export default function Processing() {
-
   const navigate = useNavigate();
-
   const location = useLocation();
 
-  const fileName = location.state?.fileName;
-  const fileUrl = location.state?.fileUrl;
+  const verifications = location.state?.verifications || [];
 
   const [step, setStep] = useState(0);
 
   useEffect(() => {
 
-    if (step === steps.length) {
+  if (verifications.length === 0) {
+    navigate("/upload");
+    return;
+  }
 
-      setTimeout(() => {
-        navigate("/result", {
-          state: {
-            fileName,
-            fileUrl,
-          },
-        });
-      }, 1200);
-
-      return;
-    }
+  if (step === steps.length) {
 
     const timer = setTimeout(() => {
-      setStep((prev) => prev + 1);
+
+      verifications.forEach((item) => {
+        addVerification(item);
+      });
+
+      navigate("/result", {
+        state: {
+          verification: verifications[0],
+        },
+      });
+
     }, 1200);
 
     return () => clearTimeout(timer);
+  }
 
-  }, [step]);
+  const timer = setTimeout(() => {
+    setStep((prev) => prev + 1);
+  }, 1200);
+
+  return () => clearTimeout(timer);
+
+}, [step, verifications, navigate]);
 
   return (
-
     <Container
       maxWidth="sm"
       sx={{
         mt: 10,
       }}
     >
-
       <Card
         sx={{
           borderRadius: 5,
           p: 3,
         }}
       >
-
         <CardContent>
-
           <Typography
             variant="h4"
             fontWeight="bold"
@@ -122,7 +125,6 @@ export default function Processing() {
           </Typography>
 
           {steps.map((item, index) => (
-
             <Box
               key={index}
               sx={{
@@ -131,7 +133,6 @@ export default function Processing() {
                 mb: 3,
               }}
             >
-
               {item.icon}
 
               <Box
@@ -140,72 +141,47 @@ export default function Processing() {
                   flex: 1,
                 }}
               >
-
-                <Typography>
-
-                  {item.title}
-
-                </Typography>
+                <Typography>{item.title}</Typography>
 
                 {step > index ? (
-
                   <LinearProgress
                     variant="determinate"
                     value={100}
                     color="success"
                   />
-
                 ) : step === index ? (
-
                   <>
                     <CircularProgress
                       size={20}
-                      sx={{
-                        mt: 1,
-                      }}
+                      sx={{ mt: 1 }}
                     />
 
                     <LinearProgress
-                      sx={{
-                        mt: 1,
-                      }}
+                      sx={{ mt: 1 }}
                     />
                   </>
-
                 ) : (
-
                   <LinearProgress
                     variant="determinate"
                     value={0}
                   />
-
                 )}
-
               </Box>
-
             </Box>
-
           ))}
 
           {step === steps.length && (
-
             <Typography
               align="center"
               mt={4}
               color="green"
               fontWeight="bold"
             >
-              Redirecting to Verification Report...
+              Redirecting to Verification Results...
             </Typography>
-
           )}
-
         </CardContent>
-
       </Card>
-
     </Container>
-
   );
-
 }

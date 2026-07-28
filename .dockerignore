@@ -1,6 +1,11 @@
 node_modules
-npm-debug.log
-.DS_Store
-.git
-.gitignore
 dist
+.git
+.github
+.vscode
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+Dockerfile*
+docker-compose*.yml

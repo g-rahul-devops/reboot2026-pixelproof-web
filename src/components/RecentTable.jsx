@@ -1,21 +1,27 @@
 const data = [
   {
-    candidate: "Rahul Gujarathi",
-    document: "Aadhaar",
-    risk: "12%",
+    employeeId: "EMP001",
+    employee: "Rahul Gujarathi",
+    document: "Aadhaar.pdf",
+    risk: "Low",
     status: "Verified",
+    date: "24 Jul 2026",
   },
   {
-    candidate: "Ramya",
-    document: "Degree",
-    risk: "68%",
+    employeeId: "EMP002",
+    employee: "Ramya",
+    document: "Degree.pdf",
+    risk: "Medium",
     status: "Review",
+    date: "24 Jul 2026",
   },
   {
-    candidate: "Advaitha",
-    document: "PAN",
-    risk: "95%",
-    status: "Tampered",
+    employeeId: "EMP003",
+    employee: "Advaitha",
+    document: "PAN.pdf",
+    risk: "High",
+    status: "Rejected",
+    date: "24 Jul 2026",
   },
 ];
 
@@ -30,25 +36,28 @@ export default function RecentTable() {
         boxShadow: "0 5px 15px rgba(0,0,0,.08)",
       }}
     >
-      <h2>Recent Verifications</h2>
-
+      <h2>THIS IS MY RECENT TABLE</h2>
       <table width="100%">
         <thead>
           <tr>
-            <th align="left">Candidate</th>
+            <th align="left">Employee ID</th>
+            <th align="left">Employee</th>
             <th align="left">Document</th>
             <th align="left">Risk</th>
             <th align="left">Status</th>
+            <th align="left">Date</th>
           </tr>
         </thead>
 
         <tbody>
           {data.map((d, i) => (
             <tr key={i}>
-              <td>{d.candidate}</td>
+              <td>{d.employeeId}</td>
+              <td>{d.employee}</td>
               <td>{d.document}</td>
               <td>{d.risk}</td>
               <td>{d.status}</td>
+              <td>{d.date}</td>
             </tr>
           ))}
         </tbody>
