@@ -105,8 +105,9 @@ export default function Login() {
             <Typography
               color="text.secondary"
               mb={4}
+              sx={{ fontStyle: "italic" }}
             >
-              AI Document Verification Platform
+              Trust every document before trusting the candidate
             </Typography>
           </Box>
 

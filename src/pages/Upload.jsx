@@ -89,11 +89,7 @@ export default function Upload() {
         navigate("/processing", { state: { verifications } });
       }
     } catch (err) {
-      if (err.status === 500) {
-        setErrorMessage("Document upload failed.");
-      } else {
-        setErrorMessage("Upload failed: " + err.message);
-      }
+      setErrorMessage("Upload failed: " + err.message);
     } finally {
       setLoading(false);
     }

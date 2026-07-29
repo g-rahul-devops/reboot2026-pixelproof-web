@@ -1,5 +1,4 @@
 import Navbar from "../components/Navbar";
-import { getVerifications } from "../data/verificationStore";
 
 import {
   Container,
@@ -10,9 +9,6 @@ import {
 } from "@mui/material";
 
 import {
-  PieChart,
-  Pie,
-  Cell,
   Tooltip,
   ResponsiveContainer,
   BarChart,
@@ -23,8 +19,6 @@ import {
   LineChart,
   Line,
 } from "recharts";
-
-const COLORS = ["#16a34a", "#f59e0b", "#ef4444"];
 
 const barData = [
   { day: "Mon", docs: 42 },
@@ -40,26 +34,6 @@ const lineData = [
   { month: "Mar", accuracy: 96 },
   { month: "Apr", accuracy: 97 },
   { month: "May", accuracy: 98 },
-];
-
-const records = getVerifications();
-
-const verified = records.filter(
-  (r) => r.status === "Verified"
-).length;
-
-const review = records.filter(
-  (r) => r.status === "Review"
-).length;
-
-const tampered = records.filter(
-  (r) => r.status === "Rejected"
-).length;
-
-const pieData = [
-  { name: "Verified", value: verified },
-  { name: "Review", value: review },
-  { name: "Tampered", value: tampered },
 ];
 
 export default function Analytics() {
@@ -82,48 +56,7 @@ export default function Analytics() {
         </Typography>
 
         <Grid container spacing={3}>
-
-          <Grid size={{ xs: 12, md: 4 }}>
-            <Card sx={{ borderRadius: 4, height: "100%" }}>
-              <CardContent>
-
-                <Typography
-                  variant="h6"
-                  align="center"
-                  gutterBottom
-                >
-                  Risk Distribution
-                </Typography>
-
-                <ResponsiveContainer
-                  width="100%"
-                  height={300}
-                >
-                  <PieChart>
-
-                    <Pie
-                      data={pieData}
-                      dataKey="value"
-                      outerRadius={100}
-                    >
-                      {pieData.map((entry, index) => (
-                        <Cell
-                          key={index}
-                          fill={COLORS[index]}
-                        />
-                      ))}
-                    </Pie>
-
-                    <Tooltip />
-
-                  </PieChart>
-                </ResponsiveContainer>
-
-              </CardContent>
-            </Card>
-          </Grid>
-
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Card sx={{ borderRadius: 4, height: "100%" }}>
               <CardContent>
 
@@ -152,7 +85,7 @@ export default function Analytics() {
             </Card>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 4 }}>
+          <Grid size={{ xs: 12, md: 6 }}>
             <Card sx={{ borderRadius: 4, height: "100%" }}>
               <CardContent>
 

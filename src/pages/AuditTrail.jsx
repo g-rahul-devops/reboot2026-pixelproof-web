@@ -31,7 +31,7 @@ export default function AuditTrail() {
         {
             title: "Document Uploaded",
             description: verification
-                ? `${verification.candidate} uploaded ${verification.document}`
+                ? `${verification.document} uploaded`
                 : "Document uploaded",
             time: "10:15 AM",
             color: "#2563eb",
@@ -142,11 +142,7 @@ export default function AuditTrail() {
                     <Divider sx={{ mb: 2 }} />
 
                     <Typography>
-                        <b>Employee ID:</b> {verification?.id}
-                    </Typography>
-
-                    <Typography>
-                        <b>Employee:</b> {verification?.candidate}
+                        <b>Employee ID:</b> {verification?.employeeId}
                     </Typography>
 
                     <Typography>
