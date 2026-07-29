@@ -19,6 +19,7 @@ import {
   BrainCircuit,
   Blocks,
   CheckCircle2,
+  Fingerprint,
 } from "lucide-react";
 
 const steps = [
@@ -27,20 +28,24 @@ const steps = [
     title: "Uploading Document",
   },
   {
+    icon: <Fingerprint color="#7c3aed" />,
+    title: "Fingerprint Generation",
+  },
+  {
+    icon: <Database color="#2563eb" />,
+    title: "Metadata Extraction",
+  },
+  {
     icon: <ScanText color="#16a34a" />,
     title: "Running OCR Extraction",
   },
   {
-    icon: <Database color="#2563eb" />,
-    title: "Verifying Metadata",
-  },
-  {
     icon: <ShieldAlert color="#f59e0b" />,
-    title: "Detecting Tampering",
+    title: "Tampering Detection",
   },
   {
     icon: <BrainCircuit color="#7c3aed" />,
-    title: "Generating AI Decision",
+    title: "Risk Analysis",
   },
   {
     icon: <Blocks color="#dc2626" />,

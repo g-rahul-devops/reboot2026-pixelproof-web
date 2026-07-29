@@ -203,10 +203,6 @@ export default function Reports() {
                         </Typography>
 
                         <Typography>
-                            ✔ QR Code Validated
-                        </Typography>
-
-                        <Typography>
                             ✔ No Forgery Detected
                         </Typography>
 

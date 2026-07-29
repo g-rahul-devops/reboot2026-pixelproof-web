@@ -53,11 +53,6 @@ export default function Result() {
       color: "warning",
     },
     {
-      title: "QR Validation",
-      value: 100,
-      color: "success",
-    },
-    {
       title: "Digital Signature",
       value: 95,
       color: "secondary",

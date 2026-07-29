@@ -62,7 +62,7 @@ export default function Upload() {
     try {
       const verifications = await Promise.all(
         files.map(async (file) => {
-          const response = await uploadAndVerifyDocument(file);
+          const response = await uploadAndVerifyDocument(file, empId);
           const status = mapDecisionToStatus(response.decision);
           return {
             id: response.documentId ||

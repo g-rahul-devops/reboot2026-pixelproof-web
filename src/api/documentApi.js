@@ -1,5 +1,6 @@
 const API_BASE_URL =
-  import.meta.env.VITE_PIXELPROOF_API_BASE_URL || "/api/v1";
+  import.meta.env.VITE_PIXELPROOF_API_BASE_URL ||
+  "https://reboot2026-pixelproof-web-191659747993.europe-west2.run.app/api/v1";
 
 function createFallbackResponse() {
   const fallbackId = crypto.randomUUID();
@@ -16,15 +17,17 @@ function createFallbackResponse() {
  * POST /documents/upload
  * Uploads a file to GCS via the backend and returns the verification result.
  * @param {File} file
+ * @param {string} employeeId
  * @returns {Promise<{ documentId: string, fingerprint: string, decision: string }>}
  */
-export async function uploadAndVerifyDocument(file) {
+export async function uploadAndVerifyDocument(file, employeeId) {
   if (!(file instanceof File)) {
     throw new Error("Please select a valid document to upload.");
   }
 
   const formData = new FormData();
   formData.append("file", file);
+  formData.append("employee_id", employeeId);
 
   let response;
   try {
