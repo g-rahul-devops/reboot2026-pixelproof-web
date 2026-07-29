@@ -62,7 +62,7 @@ export default function Processing() {
   const [step, setStep] = useState(0);
 
   useEffect(() => {
-    if (role !== "Admin") {
+    if (role !== "Admin" && role !== "HR") {
       navigate("/dashboard");
       return;
     }

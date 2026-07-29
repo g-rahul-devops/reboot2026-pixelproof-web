@@ -170,7 +170,7 @@ export default function Result() {
                 </Button>
               </Box>
 
-              {role === "Admin" && (
+              {(role === "Admin" || role === "HR") && (
                 <Box
                   sx={{
                     mt: "auto",
