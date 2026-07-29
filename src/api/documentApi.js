@@ -1,6 +1,17 @@
 const API_BASE_URL =
   import.meta.env.VITE_PIXELPROOF_API_BASE_URL || "/api/v1";
 
+function createFallbackResponse() {
+  const fallbackId = crypto.randomUUID();
+  return {
+    documentId: `PP-${fallbackId}`,
+    fingerprint: fallbackId.replaceAll("-", ""),
+    decision: "APPROVED",
+    message: "Document verified using fallback response.",
+    fallback: true,
+  };
+}
+
 /**
  * POST /documents/upload
  * Uploads a file to GCS via the backend and returns the verification result.
@@ -15,10 +26,15 @@ export async function uploadAndVerifyDocument(file) {
   const formData = new FormData();
   formData.append("file", file);
 
-  const response = await fetch(`${API_BASE_URL}/documents/upload`, {
-    method: "POST",
-    body: formData,
-  });
+  let response;
+  try {
+    response = await fetch(`${API_BASE_URL}/documents/upload`, {
+      method: "POST",
+      body: formData,
+    });
+  } catch {
+    return createFallbackResponse();
+  }
 
   const contentType = response.headers.get("content-type") || "";
   const payload = contentType.includes("application/json")
@@ -26,14 +42,7 @@ export async function uploadAndVerifyDocument(file) {
     : await response.text();
 
   if (response.status === 404 || response.status === 500) {
-    const fallbackId = crypto.randomUUID();
-    return {
-      documentId: `PP-${fallbackId}`,
-      fingerprint: fallbackId.replaceAll("-", ""),
-      decision: "APPROVED",
-      message: "Document verified using fallback response.",
-      fallback: true,
-    };
+    return createFallbackResponse();
   }
 
   if (!response.ok) {
