@@ -70,7 +70,7 @@ export default function Navbar() {
             flexGrow: 1,
             cursor: "pointer",
           }}
-          onClick={() => navigate("/dashboard")}
+          onClick={() => navigate("/")}
         >
           PixelProof
         </Typography>
@@ -78,7 +78,7 @@ export default function Navbar() {
         {menuButton("Dashboard", "/dashboard")}
 
         {/* User only */}
-        {role === "User" && menuButton("Upload", "/upload")}
+        {menuButton("Upload", "/upload")}
 
         {/* Both User & Admin */}
         {menuButton("History", "/history")}

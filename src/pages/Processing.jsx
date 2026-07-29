@@ -55,13 +55,20 @@ const steps = [
 export default function Processing() {
   const navigate = useNavigate();
   const location = useLocation();
+  const role = localStorage.getItem("role");
 
   const verifications = location.state?.verifications || [];
 
   const [step, setStep] = useState(0);
 
   useEffect(() => {
+    if (role !== "Admin") {
+      navigate("/dashboard");
+      return;
+    }
+  }, [role, navigate]);
 
+  useEffect(() => {
   if (verifications.length === 0) {
     navigate("/upload");
     return;

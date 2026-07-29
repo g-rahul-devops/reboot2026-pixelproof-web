@@ -8,17 +8,23 @@ import {
   Bar,
   XAxis,
   YAxis,
+  Legend,
 } from "recharts";
 
-const pieData = [
+const STATUS_COLORS = {
+  Verified: "#16a34a",
+  Review: "#f59e0b",
+  Rejected: "#dc2626",
+  Pending: "#2563eb",
+};
+
+const DEFAULT_PIE = [
   { name: "Verified", value: 78 },
   { name: "Review", value: 15 },
-  { name: "Tampered", value: 7 },
+  { name: "Rejected", value: 7 },
 ];
 
-const COLORS = ["#16a34a", "#f59e0b", "#dc2626"];
-
-const barData = [
+const DEFAULT_BAR = [
   { day: "Mon", docs: 30 },
   { day: "Tue", docs: 45 },
   { day: "Wed", docs: 38 },
@@ -26,63 +32,112 @@ const barData = [
   { day: "Fri", docs: 67 },
 ];
 
-export default function Charts() {
+export default function Charts({ verifications = [] }) {
+  // barData: count docs uploaded per date (last 7 dates)
+  const dateMap = {};
+  verifications.forEach((v) => {
+    const d = v.date || "Unknown";
+    dateMap[d] = (dateMap[d] || 0) + 1;
+  });
+  const barData =
+    Object.keys(dateMap).length > 0
+      ? Object.entries(dateMap)
+          .slice(-7)
+          .map(([day, docs]) => ({ day, docs }))
+      : DEFAULT_BAR;
+
+  // pieData: count docs by status
+  const statusMap = {};
+  verifications.forEach((v) => {
+    const s = v.status || "Unknown";
+    statusMap[s] = (statusMap[s] || 0) + 1;
+  });
+  const pieData =
+    Object.keys(statusMap).length > 0
+      ? Object.entries(statusMap).map(([name, value]) => ({ name, value }))
+      : DEFAULT_PIE;
   return (
+  <div
+    style={{
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 360px), 1fr))",
+      gap: "35px",
+      width: "100%",
+      marginTop: "20px",
+      alignItems: "stretch",
+    }}
+  >
     <div
       style={{
-        display: "grid",
-        gridTemplateColumns: "2fr 1fr",
-        gap: "25px",
-        marginTop: "40px",
+        background: "white",
+        padding: "30px",
+        borderRadius: "18px",
+        boxShadow: "0 5px 15px rgba(0,0,0,.08)",
+        minHeight: "420px",
+        minWidth: 0,
       }}
     >
-      <div
-        style={{
-          background: "white",
-          padding: 20,
-          borderRadius: 15,
-          boxShadow: "0 5px 15px rgba(0,0,0,.08)",
-        }}
-      >
-        <h3>Daily Verification</h3>
+      <h2 style={{ marginBottom: 20 }}>Daily Verification</h2>
 
-        <ResponsiveContainer width="100%" height={280}>
-          <BarChart data={barData}>
-            <XAxis dataKey="day" />
-            <YAxis />
-            <Tooltip />
-            <Bar dataKey="docs" fill="#16a34a" radius={[6, 6, 0, 0]} />
-          </BarChart>
-        </ResponsiveContainer>
-      </div>
-
-      <div
-        style={{
-          background: "white",
-          padding: 20,
-          borderRadius: 15,
-          boxShadow: "0 5px 15px rgba(0,0,0,.08)",
-        }}
-      >
-        <h3>Risk Distribution</h3>
-
-        <ResponsiveContainer width="100%" height={280}>
-          <PieChart>
-            <Pie
-              data={pieData}
-              dataKey="value"
-              outerRadius={90}
-              label
-            >
-              {pieData.map((entry, index) => (
-                <Cell key={index} fill={COLORS[index]} />
-              ))}
-            </Pie>
-
-            <Tooltip />
-          </PieChart>
-        </ResponsiveContainer>
-      </div>
+      <ResponsiveContainer width="100%" height={340}>
+        <BarChart
+          data={barData}
+          margin={{
+            top: 10,
+            right: 20,
+            left: 10,
+            bottom: 20,
+          }}
+        >
+          <XAxis dataKey="day" />
+          <YAxis />
+          <Tooltip />
+          <Bar
+            dataKey="docs"
+            fill="#16a34a"
+            radius={[8, 8, 0, 0]}
+          />
+        </BarChart>
+      </ResponsiveContainer>
     </div>
-  );
+
+    <div
+      style={{
+        background: "white",
+        padding: "30px",
+        borderRadius: "18px",
+        boxShadow: "0 5px 15px rgba(0,0,0,.08)",
+        minHeight: "420px",
+        minWidth: 0,
+      }}
+    >
+      <h2 style={{ marginBottom: 20 }}>Risk Distribution</h2>
+
+      <ResponsiveContainer width="100%" height={340}>
+        <PieChart>
+          <Pie
+            data={pieData}
+            dataKey="value"
+            cx="50%"
+            cy="45%"
+            outerRadius="34%"
+            innerRadius="14%"
+            label={({ name }) => name}
+            labelLine={false}
+          >
+            {pieData.map((entry, index) => (
+              <Cell
+                key={index}
+                fill={STATUS_COLORS[entry.name] || "#94a3b8"}
+              />
+            ))}
+          </Pie>
+
+          <Tooltip />
+          <Legend />
+        </PieChart>
+      </ResponsiveContainer>
+    </div>
+  </div>
+);
 }

@@ -67,7 +67,11 @@ export default function Analytics() {
     <>
       <Navbar />
 
-      <Container maxWidth="xl" sx={{ mt: 5 }}>
+      <Container
+        maxWidth={false}
+        disableGutters
+        sx={{ mt: 5, px: { xs: 2, md: 5 }, pb: 5, width: "100%" }}
+      >
 
         <Typography variant="h4" fontWeight="bold">
           Analytics Dashboard
@@ -79,8 +83,8 @@ export default function Analytics() {
 
         <Grid container spacing={3}>
 
-          <Grid item xs={12} md={4}>
-            <Card sx={{ borderRadius: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <Card sx={{ borderRadius: 4, height: "100%" }}>
               <CardContent>
 
                 <Typography
@@ -119,8 +123,8 @@ export default function Analytics() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
-            <Card sx={{ borderRadius: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <Card sx={{ borderRadius: 4, height: "100%" }}>
               <CardContent>
 
                 <Typography
@@ -148,8 +152,8 @@ export default function Analytics() {
             </Card>
           </Grid>
 
-          <Grid item xs={12} md={4}>
-            <Card sx={{ borderRadius: 4 }}>
+          <Grid size={{ xs: 12, md: 4 }}>
+            <Card sx={{ borderRadius: 4, height: "100%" }}>
               <CardContent>
 
                 <Typography

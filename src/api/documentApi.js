@@ -1,0 +1,96 @@
+const API_BASE_URL =
+  import.meta.env.VITE_PIXELPROOF_API_BASE_URL || "/api/v1";
+
+/**
+ * POST /documents/upload
+ * Uploads a file to GCS via the backend and returns the verification result.
+ * @param {File} file
+ * @returns {Promise<{ documentId: string, fingerprint: string, decision: string }>}
+ */
+export async function uploadAndVerifyDocument(file) {
+  if (!(file instanceof File)) {
+    throw new Error("Please select a valid document to upload.");
+  }
+
+  const formData = new FormData();
+  formData.append("file", file);
+
+  const response = await fetch(`${API_BASE_URL}/documents/upload`, {
+    method: "POST",
+    body: formData,
+  });
+
+  const contentType = response.headers.get("content-type") || "";
+  const payload = contentType.includes("application/json")
+    ? await response.json()
+    : await response.text();
+
+  if (!response.ok) {
+    const message =
+      typeof payload === "object"
+        ? payload.message || payload.error
+        : payload;
+    const error = new Error(
+      message || `Upload failed with status ${response.status}.`
+    );
+    error.status = response.status;
+    throw error;
+  }
+
+  const result = payload?.data || payload;
+  return {
+    ...result,
+    documentId: result.documentId || result.document_id || result.id,
+    fingerprint:
+      result.fingerprint || result.document_hash || result.hash || result.sha256,
+    decision:
+      result.decision || result.verification_status || result.status,
+  };
+}
+
+/**
+ * Maps the backend decision string to a UI status label.
+ * @param {string} decision - "APPROVED" | "REVIEW" | "REJECTED"
+ * @returns {string}
+ */
+export function mapDecisionToStatus(decision) {
+  switch ((decision || "").toUpperCase()) {
+    case "APPROVED":
+      return "Verified";
+    case "REVIEW":
+      return "Review";
+    case "REJECTED":
+      return "Rejected";
+    default:
+      return "Pending";
+  }
+}
+
+/**
+ * Maps a status label to a risk level.
+ * @param {string} status
+ * @returns {string}
+ */
+export function mapStatusToRisk(status) {
+  switch (status) {
+    case "Verified":
+      return "Low";
+    case "Review":
+      return "Medium";
+    case "Rejected":
+      return "High";
+    default:
+      return "Low";
+  }
+}
+
+/**
+ * GET /documents - Fetch employee documents by empId
+ * (Placeholder for future backend integration)
+ * @param {string} empId
+ * @returns {Promise<Array>} List of documents
+ */
+export async function fetchEmployeeDocuments(empId) {
+  const { getVerifications } = await import("../data/verificationStore");
+  return getVerifications().filter((v) => v.employeeId === empId);
+}

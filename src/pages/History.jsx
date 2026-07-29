@@ -5,10 +5,8 @@ import Link from "@mui/material/Link";
 
 import {
     Box,
-    Button,
     Chip,
     Container,
-    MenuItem,
     Paper,
     Table,
     TableBody,
@@ -30,8 +28,6 @@ export default function History() {
 
     const filtered = useMemo(() => {
         return records.filter((item) => {
-            const employeeId = `EMP${String(records.indexOf(item) + 1).padStart(3, "0")}`;
-
             return (
                 item.employeeId?.toLowerCase().includes(search.toLowerCase()) ||
                 item.candidate?.toLowerCase().includes(search.toLowerCase()) ||
@@ -39,44 +35,6 @@ export default function History() {
             );
         });
     }, [records, search]);
-
-    const exportCSV = () => {
-        const headers = [
-            "Verification ID",
-            "Candidate",
-            "Document",
-            "Status",
-            "Risk",
-            "Date",
-        ];
-
-        const rows = filtered.map((item) => [
-            item.id,
-            item.candidate,
-            item.document,
-            item.status,
-            item.risk,
-            item.date,
-        ]);
-
-        const csvContent = [
-            headers.join(","),
-            ...rows.map((row) => row.join(",")),
-        ].join("\n");
-
-        const blob = new Blob([csvContent], {
-            type: "text/csv;charset=utf-8;",
-        });
-
-        const url = URL.createObjectURL(blob);
-
-        const link = document.createElement("a");
-        link.href = url;
-        link.download = "VerificationHistory.csv";
-        link.click();
-
-        URL.revokeObjectURL(url);
-    };
 
     return (
         <>
@@ -103,14 +61,6 @@ export default function History() {
                             value={search}
                             onChange={(e) => setSearch(e.target.value)}
                         />
-
-                        <Button
-                            fullWidth
-                            variant="contained"
-                            onClick={exportCSV}
-                        >
-                            Download Verification History
-                        </Button>
                     </Box>
                 </Paper>
 
@@ -124,8 +74,6 @@ export default function History() {
                             <TableRow>
 
                                 <TableCell><b>Employee ID</b></TableCell>
-
-                                <TableCell><b>Employee</b></TableCell>
 
                                 <TableCell><b>Document</b></TableCell>
 
@@ -145,7 +93,7 @@ export default function History() {
                                 <TableRow>
 
                                     <TableCell
-                                        colSpan={6}
+                                        colSpan={5}
                                         align="center"
                                     >
                                         No verification history found.
@@ -177,8 +125,6 @@ export default function History() {
                                                 {item.employeeId}
                                             </Link>
                                         </TableCell>
-
-                                        <TableCell>{item.candidate}</TableCell>
 
                                         <TableCell>
                                             <Link
